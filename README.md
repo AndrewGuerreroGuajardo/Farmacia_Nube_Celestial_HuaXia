@@ -59,22 +59,3 @@ Variantes
 ● R2: como máximo 5 encargos no entregados por cultivador.
 ● R3: como máximo 50 hierbas, 30 píldoras o elixires y 20 tesoros de uso externo no
 entregados (por la capacidad de los hornos de alquimia y del almacén).
-
-### Cómo se interpreta la ficha en el código
-
-Cada fila del registro de pedidos representa un `Encargo`, identificado por un código como
-`ENC-0001`. El código del producto identifica su ficha de catálogo. Dos encargos de
-`HRB-0001` pueden tener clientes y estados distintos. La búsqueda de encargos admite ambos
-códigos, el nombre del cliente y su jade.
-
-R2 cuenta los encargos pendientes de cada cultivador. R3 cuenta los encargos pendientes
-de cada tipo entre todos los cultivadores. Un pedido de tres píldoras ocupa un cupo en
-cada límite y descuenta tres unidades del stock. La entrega libera el cupo. La cancelación
-también libera el cupo, devuelve las unidades al stock y muestra «Cancelado» en el historial.
-
-Para concretar el Qi, este proyecto usa la pureza como número de 1 a 100. Cada hierba
-otorga `pureza × (edad / 100.0)` por unidad. Su reino mínimo es Refinamiento de Qi de 100
-a 999 años, Establecimiento de Fundación de 1.000 a 2.999, Núcleo Dorado de 3.000 a 5.999
-y Alma Naciente de 6.000 a 10.000. Cada píldora otorga `pureza × grado` por unidad y usa
-el reino mínimo indicado en su ficha. En ambos casos hay riesgo si el reino del cliente
-está por debajo del mínimo.

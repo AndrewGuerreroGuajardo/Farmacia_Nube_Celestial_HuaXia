@@ -84,7 +84,6 @@ public class ProductoController {
         configurarProductos();
         configurarCultivadores();
         configurarEncargos();
-        farmaciaRepository.cargarEjemplos();
         actualizarTablas();
     }
 
