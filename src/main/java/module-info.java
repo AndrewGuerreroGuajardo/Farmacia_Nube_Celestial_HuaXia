@@ -1,4 +1,4 @@
-module com.example.farmaciaapp {
+module com.example.farmacia {
     requires javafx.controls;
     requires javafx.fxml;
 
@@ -8,4 +8,9 @@ module com.example.farmaciaapp {
 
     opens com.example.farmacia to javafx.fxml;
     exports com.example.farmacia;
+    exports com.example.farmacia.app;
+    exports com.example.farmacia.model;
+    opens com.example.farmacia.model to javafx.base;
+    exports com.example.farmacia.repository;
+    opens com.example.farmacia.app to javafx.fxml;
 }

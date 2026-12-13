@@ -1,4 +1,4 @@
-package com.example.farmacia;
+package com.example.farmacia.app;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
