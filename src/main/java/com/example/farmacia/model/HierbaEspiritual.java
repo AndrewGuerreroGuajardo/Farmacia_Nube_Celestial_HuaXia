@@ -38,6 +38,7 @@ public class HierbaEspiritual extends Producto implements UsoInterno {
         this.edad = edad;
     }
 
+    @Override
     public String getReinoMinimo() {
         if (edad < 1000) {
             return Cultivador.QI;
@@ -59,13 +60,6 @@ public class HierbaEspiritual extends Producto implements UsoInterno {
     @Override
     public double getQiOtorgado() {
         return getPureza() * (edad / 100.0);
-    }
-
-    @Override
-    public boolean tieneRiesgoDesviacionQi(String reinoCultivador) {
-        int nivelCliente = Cultivador.nivelReino(reinoCultivador);
-        int nivelMinimo = Cultivador.nivelReino(getReinoMinimo());
-        return nivelCliente < nivelMinimo;
     }
 
     @Override

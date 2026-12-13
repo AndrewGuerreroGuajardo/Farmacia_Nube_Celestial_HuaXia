@@ -22,6 +22,7 @@ public class PildoraElixir extends Producto implements UsoInterno {
         return grado;
     }
 
+    @Override
     public String getReinoMinimo() {
         return reinoMinimo;
     }
@@ -43,13 +44,6 @@ public class PildoraElixir extends Producto implements UsoInterno {
     @Override
     public double getQiOtorgado() {
         return getPureza() * grado;
-    }
-
-    @Override
-    public boolean tieneRiesgoDesviacionQi(String reinoCultivador) {
-        int nivelCliente = Cultivador.nivelReino(reinoCultivador);
-        int nivelMinimo = Cultivador.nivelReino(reinoMinimo);
-        return nivelCliente < nivelMinimo;
     }
 
     @Override

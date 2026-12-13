@@ -6,6 +6,7 @@ public class Encargo {
     private static final String EN_REFINAMIENTO = "En refinamiento";
     private static final String LISTO_PARA_RETIRO = "Listo para retiro";
     private static final String ENTREGADO = "Entregado";
+    private static final String CANCELADO = "Cancelado";
 
     private final String codigo;
     private final Producto producto;
@@ -14,7 +15,6 @@ public class Encargo {
     private final double precioUnitario;
     private String estado;
     private boolean reservado;
-    private boolean cancelado;
 
     public Encargo(String codigo, Producto producto, Cultivador cultivador, int cantidad) {
         this.codigo = Validaciones.codigo(codigo, "ENC-");
@@ -31,7 +31,6 @@ public class Encargo {
         this.precioUnitario = producto.calcularPrecioFinal();
         this.estado = ENCARGADO;
         this.reservado = false;
-        this.cancelado = false;
     }
 
     public String getCodigo() {
@@ -59,7 +58,7 @@ public class Encargo {
     }
 
     public boolean isCancelado() {
-        return cancelado;
+        return CANCELADO.equals(estado);
     }
 
     public double calcularTotal() {
@@ -67,7 +66,7 @@ public class Encargo {
     }
 
     public boolean estaPendiente() {
-        return reservado && !cancelado && !ENTREGADO.equals(estado);
+        return reservado && !isCancelado() && !ENTREGADO.equals(estado);
     }
 
     public void confirmarReserva() {
@@ -105,6 +104,6 @@ public class Encargo {
             throw new IllegalStateException("Solo se puede cancelar un encargo pendiente.");
         }
         producto.devolverStock(cantidad);
-        cancelado = true;
+        estado = CANCELADO;
     }
 }

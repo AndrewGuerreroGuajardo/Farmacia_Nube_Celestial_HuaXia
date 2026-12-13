@@ -3,5 +3,11 @@ package com.example.farmacia.model;
 public interface UsoInterno {
     double getQiOtorgado();
 
-    boolean tieneRiesgoDesviacionQi(String reinoCultivador);
+    String getReinoMinimo();
+
+    default boolean tieneRiesgoDesviacionQi(String reinoCultivador) {
+        int nivelCliente = Cultivador.nivelReino(reinoCultivador);
+        int nivelMinimo = Cultivador.nivelReino(getReinoMinimo());
+        return nivelCliente < nivelMinimo;
+    }
 }

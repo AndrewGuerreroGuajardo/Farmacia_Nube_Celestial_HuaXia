@@ -11,6 +11,7 @@ import com.example.farmacia.model.Validaciones;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 
 public class FarmaciaRepository {
@@ -66,9 +67,9 @@ public class FarmaciaRepository {
             throw new IllegalStateException("El cultivador ya tiene 5 encargos pendientes.");
         }
 
-        int disponibles = producto.getLimitePendiente() - contarUnidadesPendientes(producto);
-        if (cantidad > disponibles) {
-            throw new IllegalStateException("Se excede la capacidad del tipo. Quedan " + disponibles + " cupos.");
+        int limite = producto.getLimitePendiente();
+        if (contarEncargosPendientesDelTipo(producto) >= limite) {
+            throw new IllegalStateException("Este tipo de producto ya tiene " + limite + " encargos pendientes.");
         }
 
 
@@ -99,15 +100,15 @@ public class FarmaciaRepository {
     }
 
 
-    private int contarUnidadesPendientes(Producto producto) {
-        int unidades = 0;
+    private int contarEncargosPendientesDelTipo(Producto producto) {
+        int total = 0;
         for (Encargo encargo : encargos) {
             Producto otro = encargo.getProducto();
             if (encargo.estaPendiente() && mismoTipo(otro, producto)) {
-                unidades += encargo.getCantidad();
+                total++;
             }
         }
-        return unidades;
+        return total;
     }
 
     public void avanzarEstado(String codigo) {
@@ -158,6 +159,24 @@ public class FarmaciaRepository {
 
     public List<Producto> getProductos() {
         return new ArrayList<>(productos);
+    }
+
+    public List<Encargo> buscarEncargos(String filtro) {
+        if (filtro == null || filtro.isBlank()) {
+            return getEncargos();
+        }
+        String texto = filtro.strip().toLowerCase(Locale.ROOT);
+        List<Encargo> resultados = new ArrayList<>();
+        for (Encargo encargo : encargos) {
+            Cultivador cliente = encargo.getCultivador();
+            if (encargo.getCodigo().toLowerCase(Locale.ROOT).contains(texto)
+                    || encargo.getProducto().getCodigo().toLowerCase(Locale.ROOT).contains(texto)
+                    || cliente.getNombreCompleto().toLowerCase(Locale.ROOT).contains(texto)
+                    || cliente.getJadeTransmision().contains(texto)) {
+                resultados.add(encargo);
+            }
+        }
+        return resultados;
     }
 
     public List<Cultivador> getCultivadores() {
