@@ -4,7 +4,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="620.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="620.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.farmacia.controller.ProductoController">
    <children>
       <AnchorPane prefHeight="82.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
@@ -21,8 +21,8 @@
                <content>
                   <AnchorPane>
                      <children>
-                        <TextField fx:id="txtBuscarProducto" accessibleText="Buscar por código o nombre" disable="true" layoutX="26.0" layoutY="21.0" opacity="0.72" prefHeight="32.0" prefWidth="354.0" promptText="Buscar por código o nombre" />
-                        <Button fx:id="btnNuevoProducto" prefHeight="32.0" prefWidth="162.0" text="+  Nuevo producto" textFill="#9b1c1c" AnchorPane.rightAnchor="26.0" AnchorPane.topAnchor="21.0">
+                        <TextField fx:id="txtBuscarProducto" accessibleText="Buscar por código o nombre" layoutX="26.0" layoutY="21.0" prefHeight="32.0" prefWidth="354.0" promptText="Buscar por código o nombre" />
+                        <Button fx:id="btnNuevoProducto" onAction="#nuevoProducto" prefHeight="32.0" prefWidth="162.0" text="+  Nuevo producto" textFill="#9b1c1c" AnchorPane.rightAnchor="26.0" AnchorPane.topAnchor="21.0">
                            <font>
                               <Font name="System Bold" size="13.0" />
                            </font></Button>
@@ -41,15 +41,15 @@
                               <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                            </columnResizePolicy>
                            <placeholder>
-                              <Label text="Sin productos registrados" />
+                              <Label text="Sin resultados" />
                            </placeholder>
                         </TableView>
 
                         <Label fx:id="lblCantidadProductos" text="0 productos   ·   Precios en pesos chilenos (CLP)" AnchorPane.bottomAnchor="27.0" AnchorPane.leftAnchor="26.0" />
                         <HBox alignment="CENTER_RIGHT" spacing="10.0" AnchorPane.bottomAnchor="18.0" AnchorPane.rightAnchor="26.0">
                            <children>
-                              <Button fx:id="btnEditarProducto" disable="true" opacity="0.72" prefHeight="32.0" prefWidth="84.0" text="Editar" />
-                              <Button fx:id="btnEliminarProducto" disable="true" opacity="0.72" prefHeight="32.0" prefWidth="84.0" text="Eliminar" textFill="#9b1c1c" />
+                              <Button fx:id="btnEditarProducto" onAction="#editarProducto" prefHeight="32.0" prefWidth="84.0" text="Editar" />
+                              <Button fx:id="btnEliminarProducto" onAction="#eliminarProducto" prefHeight="32.0" prefWidth="84.0" text="Eliminar" textFill="#9b1c1c" />
                            </children>
                         </HBox>
                      </children>
@@ -61,8 +61,8 @@
                <content>
                   <AnchorPane>
                      <children>
-                        <TextField fx:id="txtBuscarCultivador" accessibleText="Buscar por nombre o jade de transmisión" disable="true" layoutX="26.0" layoutY="21.0" opacity="0.72" prefHeight="32.0" prefWidth="354.0" promptText="Buscar por nombre o jade de transmisión" />
-                        <Button fx:id="btnNuevoCultivador" prefHeight="32.0" prefWidth="162.0" text="+  Nuevo cultivador" textFill="#9b1c1c" AnchorPane.rightAnchor="26.0" AnchorPane.topAnchor="21.0">
+                        <TextField fx:id="txtBuscarCultivador" accessibleText="Buscar por nombre o jade de transmisión" layoutX="26.0" layoutY="21.0" prefHeight="32.0" prefWidth="354.0" promptText="Buscar por nombre o jade de transmisión" />
+                        <Button fx:id="btnNuevoCultivador" onAction="#nuevoCultivador" prefHeight="32.0" prefWidth="162.0" text="+  Nuevo cultivador" textFill="#9b1c1c" AnchorPane.rightAnchor="26.0" AnchorPane.topAnchor="21.0">
                            <font>
                               <Font name="System Bold" size="13.0" />
                            </font></Button>
@@ -78,15 +78,15 @@
                               <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                            </columnResizePolicy>
                            <placeholder>
-                              <Label text="Sin cultivadores registrados" />
+                              <Label text="Sin resultados" />
                            </placeholder>
                         </TableView>
 
                         <Label fx:id="lblCantidadCultivadores" text="0 cultivadores" AnchorPane.bottomAnchor="27.0" AnchorPane.leftAnchor="26.0" />
                         <HBox alignment="CENTER_RIGHT" spacing="10.0" AnchorPane.bottomAnchor="18.0" AnchorPane.rightAnchor="26.0">
                            <children>
-                              <Button fx:id="btnEditarCultivador" disable="true" opacity="0.72" prefHeight="32.0" prefWidth="84.0" text="Editar" />
-                              <Button fx:id="btnEliminarCultivador" disable="true" opacity="0.72" prefHeight="32.0" prefWidth="84.0" text="Eliminar" textFill="#9b1c1c" />
+                              <Button fx:id="btnEditarCultivador" onAction="#editarCultivador" prefHeight="32.0" prefWidth="84.0" text="Editar" />
+                              <Button fx:id="btnEliminarCultivador" onAction="#eliminarCultivador" prefHeight="32.0" prefWidth="84.0" text="Eliminar" textFill="#9b1c1c" />
                            </children>
                         </HBox>
                      </children>
@@ -98,8 +98,8 @@
                <content>
                   <AnchorPane>
                      <children>
-                        <TextField fx:id="txtBuscarEncargo" accessibleText="Buscar por código, cultivador o jade" disable="true" layoutX="26.0" layoutY="21.0" opacity="0.72" prefHeight="32.0" prefWidth="354.0" promptText="Buscar por código, cultivador o jade" />
-                        <Button fx:id="btnNuevoEncargo" prefHeight="32.0" prefWidth="162.0" text="+  Nuevo encargo" textFill="#9b1c1c" AnchorPane.rightAnchor="26.0" AnchorPane.topAnchor="21.0">
+                        <TextField fx:id="txtBuscarEncargo" accessibleText="Buscar por código, cultivador o jade" layoutX="26.0" layoutY="21.0" prefHeight="32.0" prefWidth="354.0" promptText="Buscar por código, cultivador o jade" />
+                        <Button fx:id="btnNuevoEncargo" onAction="#nuevoEncargo" prefHeight="32.0" prefWidth="162.0" text="+  Nuevo encargo" textFill="#9b1c1c" AnchorPane.rightAnchor="26.0" AnchorPane.topAnchor="21.0">
                            <font>
                               <Font name="System Bold" size="13.0" />
                            </font></Button>
@@ -118,16 +118,16 @@
                               <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                            </columnResizePolicy>
                            <placeholder>
-                              <Label text="Sin encargos registrados" />
+                              <Label text="Sin resultados" />
                            </placeholder>
                         </TableView>
 
                         <Label fx:id="lblCantidadEncargos" text="0 encargos   ·   Totales en pesos chilenos (CLP)" AnchorPane.bottomAnchor="27.0" AnchorPane.leftAnchor="26.0" />
                         <HBox alignment="CENTER_RIGHT" spacing="10.0" AnchorPane.bottomAnchor="18.0" AnchorPane.rightAnchor="26.0">
                            <children>
-                              <Button fx:id="btnAvanzarEncargo" disable="true" opacity="0.72" prefHeight="32.0" text="Avanzar estado" />
-                              <Button fx:id="btnEditarEncargo" disable="true" opacity="0.72" prefHeight="32.0" prefWidth="84.0" text="Editar" />
-                              <Button fx:id="btnCancelarEncargo" disable="true" opacity="0.72" prefHeight="32.0" text="Cancelar encargo" textFill="#9b1c1c" />
+                              <Button fx:id="btnAvanzarEncargo" onAction="#avanzarEncargo" prefHeight="32.0" text="Avanzar estado" />
+                              <Button fx:id="btnEditarEncargo" onAction="#editarEncargo" prefHeight="32.0" prefWidth="84.0" text="Editar" />
+                              <Button fx:id="btnCancelarEncargo" onAction="#cancelarEncargo" prefHeight="32.0" text="Cancelar encargo" textFill="#9b1c1c" />
                            </children>
                         </HBox>
                      </children>

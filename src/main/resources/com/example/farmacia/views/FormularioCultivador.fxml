@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="396.0" prefWidth="550.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="396.0" prefWidth="550.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.farmacia.controller.FormularioCultivadorController">
    <children>
       <Label fx:id="lblTitulo" layoutX="24.0" layoutY="4.0" prefHeight="64.0" prefWidth="480.0" text="Nuevo cultivador" textFill="#9b1c1c">
          <font>
@@ -35,8 +35,8 @@
       <TextField fx:id="txtJade" accessibleText="Jade de transmisión" layoutX="24.0" layoutY="267.0" prefHeight="32.0" prefWidth="245.0" promptText="9 dígitos" />
 
       <Separator layoutX="24.0" layoutY="326.0" prefWidth="502.0" />
-      <Button fx:id="btnCerrar" cancelButton="true" layoutX="306.0" layoutY="344.0" prefHeight="32.0" prefWidth="102.0" text="Cancelar" />
-      <Button fx:id="btnGuardar" disable="true" layoutX="420.0" layoutY="344.0" opacity="0.72" prefHeight="32.0" prefWidth="106.0" text="Guardar" textFill="#9b1c1c">
+      <Button fx:id="btnCerrar" cancelButton="true" layoutX="306.0" layoutY="344.0" onAction="#cerrar" prefHeight="32.0" prefWidth="102.0" text="Cancelar" />
+      <Button fx:id="btnGuardar" layoutX="420.0" layoutY="344.0" onAction="#guardar" prefHeight="32.0" prefWidth="106.0" text="Guardar" textFill="#9b1c1c">
          <font>
             <Font name="System Bold" size="13.0" />
          </font></Button>

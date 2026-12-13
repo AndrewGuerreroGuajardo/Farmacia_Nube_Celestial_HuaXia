@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="526.0" prefWidth="620.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="526.0" prefWidth="620.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.farmacia.controller.FormularioProductoController">
    <children>
       <Label fx:id="lblTitulo" layoutX="24.0" layoutY="4.0" prefHeight="64.0" prefWidth="480.0" text="Nuevo producto" textFill="#9b1c1c">
          <font>
@@ -29,7 +29,7 @@
       <TextField fx:id="txtStock" accessibleText="Stock" layoutX="316.0" layoutY="185.0" prefHeight="32.0" prefWidth="86.0" promptText="0 a 999" />
 
       <Label layoutX="418.0" layoutY="162.0" text="Fecha de caducidad" />
-      <DatePicker fx:id="dpCaducidad" accessibleText="Caducidad" layoutX="418.0" layoutY="185.0" prefHeight="32.0" prefWidth="178.0" promptText="dd-mm-aaaa" />
+      <DatePicker fx:id="dpCaducidad" accessibleText="Caducidad" editable="false" layoutX="418.0" layoutY="185.0" prefHeight="32.0" prefWidth="178.0" promptText="Elija en el calendario" />
 
       <Label layoutX="24.0" layoutY="241.0" text="Tipo de producto" />
 
@@ -54,7 +54,7 @@
 
                         <Label layoutX="296.0" layoutY="15.0" text="Edad (años)" />
                         <TextField fx:id="txtEdad" accessibleText="Edad (años)" layoutX="296.0" layoutY="38.0" prefHeight="32.0" prefWidth="276.0" promptText="100 a 10.000" />
-                        <Label layoutX="0.0" layoutY="79.0" text="Código de hierba como HRB-0001" />
+                        <Label layoutX="0.0" layoutY="79.0" text="Código de hierba como HRB-0010" />
                         <Label layoutX="296.0" layoutY="111.0" text="Qi otorgado" />
                         <Label fx:id="lblQiHierba" layoutX="408.0" layoutY="111.0" text="—" textFill="#9b1c1c" />
                      </children>
@@ -93,7 +93,7 @@
                               </FXCollections>
                            </items>
                         </ComboBox>
-                        <Label layoutX="0.0" layoutY="79.0" text="Para grado 3, usa un código como DAN3-0001" />
+                        <Label layoutX="0.0" layoutY="79.0" text="Para grado 3, usa un código como DAN3-0010" />
                         <Label layoutX="296.0" layoutY="111.0" text="Qi otorgado" />
                         <Label fx:id="lblQiPildora" layoutX="408.0" layoutY="111.0" text="—" textFill="#9b1c1c" />
                      </children>
@@ -127,7 +127,7 @@
                               </FXCollections>
                            </items>
                         </ComboBox>
-                        <Label layoutX="0.0" layoutY="79.0" text="Código de tesoro como BST-0001" />
+                        <Label layoutX="0.0" layoutY="79.0" text="Código de tesoro como BST-0010" />
                         <Label layoutX="296.0" layoutY="111.0" text="Uso" />
                         <Label fx:id="lblUso" layoutX="408.0" layoutY="111.0" text="Externo" textFill="#9b1c1c" />
                      </children>
@@ -141,8 +141,8 @@
       <Label fx:id="lblPrecioFinal" layoutX="165.0" layoutY="405.0" text="—" textFill="#9b1c1c" />
 
       <Separator layoutX="24.0" layoutY="456.0" prefWidth="572.0" />
-      <Button fx:id="btnCerrar" cancelButton="true" layoutX="376.0" layoutY="474.0" prefHeight="32.0" prefWidth="102.0" text="Cancelar" />
-      <Button fx:id="btnGuardar" disable="true" layoutX="490.0" layoutY="474.0" opacity="0.72" prefHeight="32.0" prefWidth="106.0" text="Guardar" textFill="#9b1c1c">
+      <Button fx:id="btnCerrar" cancelButton="true" layoutX="376.0" layoutY="474.0" onAction="#cerrar" prefHeight="32.0" prefWidth="102.0" text="Cancelar" />
+      <Button fx:id="btnGuardar" layoutX="490.0" layoutY="474.0" onAction="#guardar" prefHeight="32.0" prefWidth="106.0" text="Guardar" textFill="#9b1c1c">
          <font>
             <Font name="System Bold" size="13.0" />
          </font></Button>
