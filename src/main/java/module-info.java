@@ -13,4 +13,6 @@ module com.example.farmacia {
     opens com.example.farmacia.model to javafx.base;
     exports com.example.farmacia.repository;
     opens com.example.farmacia.app to javafx.fxml;
+    exports com.example.farmacia.controller;
+    opens com.example.farmacia.controller to javafx.fxml;
 }

@@ -61,7 +61,15 @@ public abstract class Producto {
         return stock;
     }
 
-    // Solo el modelo mueve unidades al reservar o cancelar.
+    // El repositorio comprueba las reservas antes de actualizar el stock disponible.
+    public void actualizarDatos(Producto datos) {
+        setFechaCaducidad(datos.getFechaCaducidad());
+        setNombre(datos.getNombre());
+        setPureza(datos.getPureza());
+        setPrecioBase(datos.getPrecioBase());
+        setStock(datos.getStock());
+    }
+
     private void setStock(int stock) {
         if (stock < 0 || stock > 999) {
             throw new IllegalArgumentException("El stock debe estar entre 0 y 999 unidades.");

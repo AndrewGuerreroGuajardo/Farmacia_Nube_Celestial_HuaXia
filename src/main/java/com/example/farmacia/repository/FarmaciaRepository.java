@@ -21,6 +21,20 @@ public class FarmaciaRepository {
     private final List<Cultivador> cultivadores = new ArrayList<>();
     private final List<Encargo> encargos = new ArrayList<>();
 
+    // Datos ficticios para probar las tres tablas al abrir la aplicación.
+    public void cargarEjemplos() {
+        LocalDate fecha = LocalDate.now().plusYears(1);
+        registrarProducto(new HierbaEspiritual("HRB-0001", "Ginseng Celestial",
+                90, 2000, 30, fecha, "Madera", 300));
+        registrarProducto(new PildoraElixir("DAN3-0001", "Elixir de Jade",
+                95, 2000, 20, fecha, 3, Cultivador.NUCLEO));
+        registrarProducto(new TesoroUsoExterno("BST-0001", "Aceite de Dragón",
+                85, 2000, 10, fecha, "Aceite", "Dragón"));
+        registrarCultivador(new Cultivador("Xiao Yan", Cultivador.NUCLEO, "Llama Celestial", "001234567"));
+        registrarCultivador(new Cultivador("Han Li", Cultivador.QI, "Valle Amarillo", "002345678"));
+        registrarEncargo("ENC-0001", "HRB-0001", "001234567", 2);
+    }
+
     public void registrarProducto(Producto producto) {
         if (producto == null) {
             throw new IllegalArgumentException("Ingrese un producto.");
@@ -42,11 +56,93 @@ public class FarmaciaRepository {
     }
 
 
+    public void editarProducto(Producto datos) {
+        Producto actual = buscarProducto(datos.getCodigo());
+        if (actual == null || !mismoTipo(actual, datos)) {
+            throw new IllegalArgumentException("Elija un producto registrado y mantenga su tipo.");
+        }
+        // Debe quedar espacio para devolver el stock si se cancelan los encargos.
+        int reservadas = 0;
+        for (Encargo encargo : encargos) {
+            if (encargo.estaPendiente() && encargo.getProducto() == actual) {
+                reservadas += encargo.getCantidad();
+            }
+        }
+        if (datos.getStock() + reservadas > 999) {
+            throw new IllegalArgumentException("El stock disponible no puede superar " + (999 - reservadas)
+                    + ". Hay " + reservadas + " unidades reservadas.");
+        }
+
+        // Se modifica el mismo objeto al que apuntan los encargos.
+        actual.actualizarDatos(datos);
+        if (actual instanceof HierbaEspiritual) {
+            HierbaEspiritual hierba = (HierbaEspiritual) actual;
+            HierbaEspiritual nueva = (HierbaEspiritual) datos;
+            hierba.setElemento(nueva.getElemento());
+            hierba.setEdad(nueva.getEdad());
+        } else if (actual instanceof PildoraElixir) {
+            PildoraElixir pildora = (PildoraElixir) actual;
+            pildora.setReinoMinimo(((PildoraElixir) datos).getReinoMinimo());
+        } else {
+            TesoroUsoExterno tesoro = (TesoroUsoExterno) actual;
+            TesoroUsoExterno nuevo = (TesoroUsoExterno) datos;
+            tesoro.setTipo(nuevo.getTipo());
+            tesoro.setBestiaOrigen(nuevo.getBestiaOrigen());
+        }
+    }
+
+    public void editarCultivador(Cultivador datos) {
+        Cultivador actual = buscarCultivador(datos.getJadeTransmision());
+        if (actual == null) {
+            throw new IllegalArgumentException("Seleccione un cultivador registrado.");
+        }
+        actual.setNombreCompleto(datos.getNombreCompleto());
+        actual.setReino(datos.getReino());
+        actual.setSecta(datos.getSecta());
+    }
+
+    public void eliminarProducto(Producto producto) {
+        for (Encargo encargo : encargos) {
+            if (encargo.getProducto() == producto) {
+                throw new IllegalStateException("El producto figura en el historial de encargos. No se puede eliminar.");
+            }
+        }
+        productos.remove(producto);
+    }
+
+    public void eliminarCultivador(Cultivador cultivador) {
+        for (Encargo encargo : encargos) {
+            if (encargo.getCultivador() == cultivador) {
+                throw new IllegalStateException("El cultivador figura en el historial de encargos. No se puede eliminar.");
+            }
+        }
+        cultivadores.remove(cultivador);
+    }
+
+    // Sobrecarga para el caso de una sola unidad.
     public Encargo registrarEncargo(String codigo, String codigoProducto, String jade) {
         return registrarEncargo(codigo, codigoProducto, jade, 1);
     }
 
     public Encargo registrarEncargo(String codigo, String codigoProducto, String jade, int cantidad) {
+        Encargo nuevo = prepararEncargo(codigo, codigoProducto, jade, cantidad, null);
+        nuevo.confirmarReserva();
+        encargos.add(nuevo);
+        return nuevo;
+    }
+
+    public void editarEncargo(String codigo, String codigoProducto, String jade, int cantidad) {
+        Encargo actual = exigirEncargo(codigo);
+        if (!actual.estaPendiente()) {
+            throw new IllegalStateException("Solo se puede editar un encargo pendiente.");
+        }
+        Encargo datos = prepararEncargo(codigo, codigoProducto, jade, cantidad, actual);
+        actual.actualizarReserva(datos);
+    }
+
+    // Al editar se excluye la reserva actual para no contarla dos veces.
+    private Encargo prepararEncargo(String codigo, String codigoProducto, String jade,
+                                    int cantidad, Encargo actual) {
         Producto producto = buscarProducto(codigoProducto);
         Cultivador cultivador = buscarCultivador(jade);
         if (producto == null) {
@@ -57,32 +153,43 @@ public class FarmaciaRepository {
         }
 
         Encargo nuevo = new Encargo(codigo, producto, cultivador, cantidad);
-        if (buscarEncargo(nuevo.getCodigo()) != null) {
+        if (actual == null && buscarEncargo(nuevo.getCodigo()) != null) {
             throw new IllegalStateException("Ya se usó ese código de encargo. Ingrese otro.");
         }
         if (!producto.getFechaCaducidad().isAfter(LocalDate.now())) {
             throw new IllegalStateException("El producto ha caducado. Elija otro producto.");
         }
-        if (contarPendientes(cultivador) >= MAX_ENCARGOS_POR_CULTIVADOR) {
+        if (contarPendientes(cultivador, actual) >= MAX_ENCARGOS_POR_CULTIVADOR) {
             throw new IllegalStateException("El cultivador ya tiene 5 encargos pendientes.");
         }
 
         int limite = producto.getLimitePendiente();
-        if (contarEncargosPendientesDelTipo(producto) >= limite) {
+        if (contarEncargosPendientesDelTipo(producto, actual) >= limite) {
             throw new IllegalStateException("Este tipo de producto ya tiene " + limite + " encargos pendientes.");
         }
 
-
-        nuevo.confirmarReserva();
-        encargos.add(nuevo);
+        int stock = stockDisponible(producto, actual);
+        if (cantidad > stock) {
+            throw new IllegalStateException("Stock insuficiente. Puede reservar hasta " + stock + " unidades.");
+        }
         return nuevo;
     }
 
-    private int contarPendientes(Cultivador cultivador) {
+    // El formulario y la validación deben mostrar el mismo máximo.
+    public int stockDisponible(Producto producto, Encargo actual) {
+        int stock = producto.getStock();
+        if (actual != null && actual.estaPendiente() && actual.getProducto() == producto) {
+            stock += actual.getCantidad();
+        }
+        return stock;
+    }
+
+    // R2 cuenta encargos por cultivador, sin importar la cantidad de cada uno.
+    private int contarPendientes(Cultivador cultivador, Encargo actual) {
         int total = 0;
         for (Encargo encargo : encargos) {
             String jade = encargo.getCultivador().getJadeTransmision();
-            if (encargo.estaPendiente() && jade.equals(cultivador.getJadeTransmision())) {
+            if (encargo != actual && encargo.estaPendiente() && jade.equals(cultivador.getJadeTransmision())) {
                 total++;
             }
         }
@@ -100,11 +207,12 @@ public class FarmaciaRepository {
     }
 
 
-    private int contarEncargosPendientesDelTipo(Producto producto) {
+    // R3 cuenta cada encargo pendiente una vez, aunque incluya varias unidades.
+    private int contarEncargosPendientesDelTipo(Producto producto, Encargo actual) {
         int total = 0;
         for (Encargo encargo : encargos) {
             Producto otro = encargo.getProducto();
-            if (encargo.estaPendiente() && mismoTipo(otro, producto)) {
+            if (encargo != actual && encargo.estaPendiente() && mismoTipo(otro, producto)) {
                 total++;
             }
         }

@@ -9,10 +9,10 @@ public class Encargo {
     private static final String CANCELADO = "Cancelado";
 
     private final String codigo;
-    private final Producto producto;
-    private final Cultivador cultivador;
-    private final int cantidad;
-    private final double precioUnitario;
+    private Producto producto;
+    private Cultivador cultivador;
+    private int cantidad;
+    private double precioUnitario;
     private String estado;
     private boolean reservado;
 
@@ -75,6 +75,31 @@ public class Encargo {
         }
         producto.reservarStock(cantidad);
         reservado = true;
+    }
+
+    // Los datos nuevos ya pasaron las validaciones del repositorio.
+    public void actualizarReserva(Encargo datos) {
+        if (!estaPendiente() || !codigo.equals(datos.getCodigo())) {
+            throw new IllegalStateException("Seleccione el mismo encargo pendiente para editar.");
+        }
+
+        if (producto == datos.getProducto()) {
+            // Conservamos el precio pactado aunque haya cambiado el catálogo.
+            int diferencia = datos.getCantidad() - cantidad;
+            if (diferencia > 0) {
+                producto.reservarStock(diferencia);
+            } else if (diferencia < 0) {
+                producto.devolverStock(-diferencia);
+            }
+        } else {
+            // Si el nuevo producto no alcanza, la reserva anterior sigue intacta.
+            datos.getProducto().reservarStock(datos.getCantidad());
+            producto.devolverStock(cantidad);
+            producto = datos.getProducto();
+            precioUnitario = datos.getPrecioUnitario();
+        }
+        cantidad = datos.getCantidad();
+        cultivador = datos.getCultivador();
     }
 
     public boolean tieneRiesgoDesviacionQi() {
