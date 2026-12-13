@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="478.0" prefWidth="570.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Label fx:id="lblTitulo" layoutX="24.0" layoutY="4.0" prefHeight="64.0" prefWidth="480.0" text="Nuevo encargo" textFill="#9b1c1c">
+         <font>
+            <Font name="System Bold" size="19.0" />
+         </font></Label>
+
+      <Label layoutX="24.0" layoutY="83.0" text="Código del encargo" />
+      <TextField fx:id="txtCodigo" accessibleText="Código del encargo" layoutX="24.0" layoutY="106.0" prefHeight="32.0" prefWidth="240.0" promptText="Ej. ENC-0001" />
+
+      <Label layoutX="286.0" layoutY="83.0" text="Estado" />
+      <TextField fx:id="txtEstado" editable="false" layoutX="286.0" layoutY="106.0" prefHeight="32.0" prefWidth="260.0" text="Encargado" />
+
+      <Label layoutX="24.0" layoutY="162.0" text="Cultivador" />
+      <ComboBox fx:id="cmbCultivador" accessibleText="Cultivador" disable="true" layoutX="24.0" layoutY="185.0" opacity="0.72" prefHeight="32.0" prefWidth="348.0" promptText="Sin cultivadores registrados" />
+
+      <Button fx:id="btnNuevoCultivador" layoutX="384.0" layoutY="185.0" prefHeight="32.0" prefWidth="162.0" text="+  Nuevo cultivador" />
+
+      <Label layoutX="24.0" layoutY="242.0" text="Producto" />
+      <ComboBox fx:id="cmbProducto" accessibleText="Producto" disable="true" layoutX="24.0" layoutY="265.0" opacity="0.72" prefHeight="32.0" prefWidth="348.0" promptText="Sin productos registrados" />
+
+      <Label layoutX="384.0" layoutY="242.0" text="Cantidad" />
+      <TextField fx:id="txtCantidad" accessibleText="Cantidad" layoutX="384.0" layoutY="265.0" prefHeight="32.0" prefWidth="162.0" promptText="Unidades" />
+
+      <Label fx:id="lblStock" layoutX="24.0" layoutY="310.0" text="Stock disponible    —" />
+      <Label fx:id="lblRiesgo" layoutX="194.0" layoutY="310.0" text="" />
+      <Label layoutX="24.0" layoutY="357.0" text="Precio unitario" />
+      <Label fx:id="lblPrecioUnitario" layoutX="146.0" layoutY="357.0" text="—" textFill="#9b1c1c" />
+      <Label layoutX="310.0" layoutY="357.0" text="Total (CLP)" />
+      <Label fx:id="lblTotal" layoutX="410.0" layoutY="357.0" text="—" textFill="#9b1c1c" />
+
+      <Separator layoutX="24.0" layoutY="408.0" prefWidth="522.0" />
+      <Button fx:id="btnCerrar" cancelButton="true" layoutX="326.0" layoutY="426.0" prefHeight="32.0" prefWidth="102.0" text="Cancelar" />
+      <Button fx:id="btnGuardar" disable="true" layoutX="440.0" layoutY="426.0" opacity="0.72" prefHeight="32.0" prefWidth="106.0" text="Guardar" textFill="#9b1c1c">
+         <font>
+            <Font name="System Bold" size="13.0" />
+         </font></Button>
+   </children>
+</AnchorPane>

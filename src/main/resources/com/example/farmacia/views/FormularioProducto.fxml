@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.collections.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="526.0" prefWidth="620.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Label fx:id="lblTitulo" layoutX="24.0" layoutY="4.0" prefHeight="64.0" prefWidth="480.0" text="Nuevo producto" textFill="#9b1c1c">
+         <font>
+            <Font name="System Bold" size="19.0" />
+         </font></Label>
+
+      <Label layoutX="24.0" layoutY="82.0" text="Código" />
+      <TextField fx:id="txtCodigo" accessibleText="Código" layoutX="24.0" layoutY="105.0" prefHeight="32.0" prefWidth="174.0" promptText="Código manual" />
+
+      <Label layoutX="216.0" layoutY="82.0" text="Nombre del producto" />
+      <TextField fx:id="txtNombre" accessibleText="Nombre del producto" layoutX="216.0" layoutY="105.0" prefHeight="32.0" prefWidth="380.0" promptText="Ej. Ginseng Celestial" />
+
+      <Label layoutX="24.0" layoutY="162.0" text="Pureza (%)" />
+      <TextField fx:id="txtPureza" accessibleText="Pureza (%)" layoutX="24.0" layoutY="185.0" prefHeight="32.0" prefWidth="110.0" promptText="1 a 100" />
+
+      <Label layoutX="150.0" layoutY="162.0" text="Precio base (CLP)" />
+      <TextField fx:id="txtPrecioBase" accessibleText="Precio base (CLP)" layoutX="150.0" layoutY="185.0" prefHeight="32.0" prefWidth="150.0" promptText="Ej. 2000" />
+
+      <Label layoutX="316.0" layoutY="162.0" text="Stock" />
+      <TextField fx:id="txtStock" accessibleText="Stock" layoutX="316.0" layoutY="185.0" prefHeight="32.0" prefWidth="86.0" promptText="0 a 999" />
+
+      <Label layoutX="418.0" layoutY="162.0" text="Fecha de caducidad" />
+      <DatePicker fx:id="dpCaducidad" accessibleText="Caducidad" layoutX="418.0" layoutY="185.0" prefHeight="32.0" prefWidth="178.0" promptText="dd-mm-aaaa" />
+
+      <Label layoutX="24.0" layoutY="241.0" text="Tipo de producto" />
+
+      <TabPane fx:id="tabTipo" layoutX="24.0" layoutY="260.0" prefHeight="183.0" prefWidth="572.0" tabClosingPolicy="UNAVAILABLE" tabMinHeight="27.0" tabMinWidth="146.0">
+         <tabs>
+            <Tab fx:id="tabHierba" text="Hierba espiritual">
+               <content>
+                  <AnchorPane>
+                     <children>
+                        <Label layoutX="0.0" layoutY="15.0" text="Elemento" />
+                        <ComboBox fx:id="cmbElemento" accessibleText="Elemento" layoutX="0.0" layoutY="38.0" prefHeight="32.0" prefWidth="276.0" promptText="Seleccione el elemento">
+                           <items>
+                              <FXCollections fx:factory="observableArrayList">
+                                 <String fx:value="Fuego" />
+                                 <String fx:value="Agua" />
+                                 <String fx:value="Madera" />
+                                 <String fx:value="Metal" />
+                                 <String fx:value="Tierra" />
+                              </FXCollections>
+                           </items>
+                        </ComboBox>
+
+                        <Label layoutX="296.0" layoutY="15.0" text="Edad (años)" />
+                        <TextField fx:id="txtEdad" accessibleText="Edad (años)" layoutX="296.0" layoutY="38.0" prefHeight="32.0" prefWidth="276.0" promptText="100 a 10.000" />
+                        <Label layoutX="0.0" layoutY="79.0" text="Código de hierba como HRB-0001" />
+                        <Label layoutX="296.0" layoutY="111.0" text="Qi otorgado" />
+                        <Label fx:id="lblQiHierba" layoutX="408.0" layoutY="111.0" text="—" textFill="#9b1c1c" />
+                     </children>
+                  </AnchorPane>
+               </content>
+            </Tab>
+            <Tab fx:id="tabPildora" text="Píldora o elixir">
+               <content>
+                  <AnchorPane>
+                     <children>
+                        <Label layoutX="0.0" layoutY="15.0" text="Grado" />
+                        <ComboBox fx:id="cmbGrado" accessibleText="Grado" layoutX="0.0" layoutY="38.0" prefHeight="32.0" prefWidth="276.0" promptText="Seleccione el grado">
+                           <items>
+                              <FXCollections fx:factory="observableArrayList">
+                                 <String fx:value="1" />
+                                 <String fx:value="2" />
+                                 <String fx:value="3" />
+                                 <String fx:value="4" />
+                                 <String fx:value="5" />
+                                 <String fx:value="6" />
+                                 <String fx:value="7" />
+                                 <String fx:value="8" />
+                                 <String fx:value="9" />
+                              </FXCollections>
+                           </items>
+                        </ComboBox>
+
+                        <Label layoutX="296.0" layoutY="15.0" text="Reino mínimo" />
+                        <ComboBox fx:id="cmbReinoMinimo" accessibleText="Reino mínimo" layoutX="296.0" layoutY="38.0" prefHeight="32.0" prefWidth="276.0" promptText="Seleccione el reino">
+                           <items>
+                              <FXCollections fx:factory="observableArrayList">
+                                 <String fx:value="Refinamiento de Qi" />
+                                 <String fx:value="Establecimiento de Fundación" />
+                                 <String fx:value="Núcleo Dorado" />
+                                 <String fx:value="Alma Naciente" />
+                              </FXCollections>
+                           </items>
+                        </ComboBox>
+                        <Label layoutX="0.0" layoutY="79.0" text="Para grado 3, usa un código como DAN3-0001" />
+                        <Label layoutX="296.0" layoutY="111.0" text="Qi otorgado" />
+                        <Label fx:id="lblQiPildora" layoutX="408.0" layoutY="111.0" text="—" textFill="#9b1c1c" />
+                     </children>
+                  </AnchorPane>
+               </content>
+            </Tab>
+            <Tab fx:id="tabTesoro" text="Tesoro de uso externo">
+               <content>
+                  <AnchorPane>
+                     <children>
+                        <Label layoutX="0.0" layoutY="15.0" text="Tipo de tesoro" />
+                        <ComboBox fx:id="cmbTipoTesoro" accessibleText="Tipo de tesoro" layoutX="0.0" layoutY="38.0" prefHeight="32.0" prefWidth="276.0" promptText="Seleccione el tipo">
+                           <items>
+                              <FXCollections fx:factory="observableArrayList">
+                                 <String fx:value="Aceite" />
+                                 <String fx:value="Ungüento" />
+                                 <String fx:value="Bálsamo" />
+                              </FXCollections>
+                           </items>
+                        </ComboBox>
+
+                        <Label layoutX="296.0" layoutY="15.0" text="Bestia de origen" />
+                        <ComboBox fx:id="cmbBestia" accessibleText="Bestia de origen" layoutX="296.0" layoutY="38.0" prefHeight="32.0" prefWidth="276.0" promptText="Seleccione la bestia">
+                           <items>
+                              <FXCollections fx:factory="observableArrayList">
+                                 <String fx:value="Dragón" />
+                                 <String fx:value="Fénix" />
+                                 <String fx:value="Tortuga negra" />
+                                 <String fx:value="Tigre blanco" />
+                                 <String fx:value="Qilin" />
+                              </FXCollections>
+                           </items>
+                        </ComboBox>
+                        <Label layoutX="0.0" layoutY="79.0" text="Código de tesoro como BST-0001" />
+                        <Label layoutX="296.0" layoutY="111.0" text="Uso" />
+                        <Label fx:id="lblUso" layoutX="408.0" layoutY="111.0" text="Externo" textFill="#9b1c1c" />
+                     </children>
+                  </AnchorPane>
+               </content>
+            </Tab>
+         </tabs>
+      </TabPane>
+
+      <Label layoutX="24.0" layoutY="405.0" text="Precio final (CLP)" />
+      <Label fx:id="lblPrecioFinal" layoutX="165.0" layoutY="405.0" text="—" textFill="#9b1c1c" />
+
+      <Separator layoutX="24.0" layoutY="456.0" prefWidth="572.0" />
+      <Button fx:id="btnCerrar" cancelButton="true" layoutX="376.0" layoutY="474.0" prefHeight="32.0" prefWidth="102.0" text="Cancelar" />
+      <Button fx:id="btnGuardar" disable="true" layoutX="490.0" layoutY="474.0" opacity="0.72" prefHeight="32.0" prefWidth="106.0" text="Guardar" textFill="#9b1c1c">
+         <font>
+            <Font name="System Bold" size="13.0" />
+         </font></Button>
+   </children>
+</AnchorPane>
