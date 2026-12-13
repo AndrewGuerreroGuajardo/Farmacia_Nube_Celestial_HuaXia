@@ -6,6 +6,6 @@ module com.example.farmaciaapp {
     requires com.dlsc.formsfx;
     requires org.kordamp.bootstrapfx.core;
 
-    opens com.example.farmaciaapp to javafx.fxml;
-    exports com.example.farmaciaapp;
+    opens com.example.farmacia to javafx.fxml;
+    exports com.example.farmacia;
 }

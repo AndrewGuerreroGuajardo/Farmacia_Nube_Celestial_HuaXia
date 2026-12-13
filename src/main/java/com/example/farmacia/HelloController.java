@@ -1,4 +1,4 @@
-package com.example.farmaciaapp;
+package com.example.farmacia;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
