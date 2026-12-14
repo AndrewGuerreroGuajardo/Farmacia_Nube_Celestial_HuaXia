@@ -58,7 +58,12 @@ public class FormularioProductoController {
 
     @FXML
     public void initialize() {
-        // Si cambia un dato, se vuelve a calcular con la ficha que está en pantalla.
+        cmbElemento.getItems().setAll("Fuego", "Agua", "Madera", "Metal", "Tierra");
+        cmbGrado.getItems().setAll("1", "2", "3", "4", "5", "6", "7", "8", "9");
+        cmbReinoMinimo.getItems().setAll(Cultivador.QI, Cultivador.FUNDACION, Cultivador.NUCLEO, Cultivador.ALMA);
+        cmbTipoTesoro.getItems().setAll("Aceite", "Ungüento", "Bálsamo");
+        cmbBestia.getItems().setAll("Dragón", "Fénix", "Tortuga negra", "Tigre blanco", "Qilin");
+
         txtCodigo.textProperty().addListener((obs, anterior, nuevo) -> calcular());
         txtNombre.textProperty().addListener((obs, anterior, nuevo) -> calcular());
         txtPureza.textProperty().addListener((obs, anterior, nuevo) -> calcular());
@@ -108,7 +113,6 @@ public class FormularioProductoController {
             cmbBestia.setValue(tesoro.getBestiaOrigen());
         }
 
-        // El tipo y el grado forman parte del código del producto.
         tabHierba.setDisable(!tabHierba.isSelected());
         tabPildora.setDisable(!tabPildora.isSelected());
         tabTesoro.setDisable(!tabTesoro.isSelected());
@@ -154,7 +158,6 @@ public class FormularioProductoController {
                 lblQiPildora.setText(helper.numero(pildora.getQiOtorgado()));
             }
         } catch (IllegalArgumentException e) {
-            // Mientras falten datos no se interrumpe la escritura con alertas.
             lblPrecioFinal.setText("—");
         }
     }
@@ -166,7 +169,7 @@ public class FormularioProductoController {
             if (productoSeleccionado == null) {
                 farmaciaRepository.registrarProducto(datos);
             } else {
-                farmaciaRepository.editarProducto(datos);
+                farmaciaRepository.editarProducto(datos, productoSeleccionado.getStock());
             }
             cerrar();
         } catch (Exception e) {

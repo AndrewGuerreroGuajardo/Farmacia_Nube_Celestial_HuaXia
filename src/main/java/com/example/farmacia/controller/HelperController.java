@@ -57,7 +57,6 @@ public class HelperController {
     }
 
     public String numero(double valor) {
-        // Las fórmulas de las hierbas pueden dar hasta cuatro decimales.
         String texto = String.format("%.4f", valor).replace('.', ',');
         while (texto.endsWith("0")) {
             texto = texto.substring(0, texto.length() - 1);
@@ -72,7 +71,6 @@ public class HelperController {
         return "$" + numero(valor);
     }
 
-    // La tabla recibe un número y puede ordenarlo directamente.
     public double monto(double valor) {
         return Math.round(valor * 10000.0) / 10000.0;
     }
@@ -92,7 +90,6 @@ public class HelperController {
         ventana.close();
     }
 
-    // El mismo formulario se abre desde Cultivadores y desde un encargo.
     public Cultivador abrirCultivador(Node origen, FarmaciaRepository farmacia, Cultivador seleccionado)
             throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/farmacia/views/FormularioCultivador.fxml"));

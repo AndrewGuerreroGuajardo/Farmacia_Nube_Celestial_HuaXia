@@ -8,7 +8,12 @@ public class PildoraElixir extends Producto implements UsoInterno {
 
     public PildoraElixir(String codigo, String nombre, double pureza, double precioBase,
                          int stock, LocalDate caducidad, int grado, String reinoMinimo) {
-        super(codigo, nombre, pureza, precioBase, stock, caducidad);
+        this(codigo, nombre, pureza, precioBase, stock, caducidad, grado, reinoMinimo, false);
+    }
+
+    public PildoraElixir(String codigo, String nombre, double pureza, double precioBase,
+                         int stock, LocalDate caducidad, int grado, String reinoMinimo, boolean yaRegistrado) {
+        super(codigo, nombre, pureza, precioBase, stock, caducidad, yaRegistrado);
         if (grado < 1 || grado > 9) {
             throw new IllegalArgumentException("El grado de la píldora debe estar entre 1 y 9.");
         }

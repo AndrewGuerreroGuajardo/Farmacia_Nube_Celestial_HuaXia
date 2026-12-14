@@ -1,4 +1,6 @@
 module com.example.farmacia {
+    requires java.sql;
+    requires mysql.connector.j;
     requires javafx.controls;
     requires javafx.fxml;
 

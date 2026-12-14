@@ -8,7 +8,12 @@ public class TesoroUsoExterno extends Producto implements UsoExterno {
 
     public TesoroUsoExterno(String codigo, String nombre, double pureza, double precioBase,
                             int stock, LocalDate caducidad, String tipo, String bestiaOrigen) {
-        super(codigo, nombre, pureza, precioBase, stock, caducidad);
+        this(codigo, nombre, pureza, precioBase, stock, caducidad, tipo, bestiaOrigen, false);
+    }
+
+    public TesoroUsoExterno(String codigo, String nombre, double pureza, double precioBase,
+                            int stock, LocalDate caducidad, String tipo, String bestiaOrigen, boolean yaRegistrado) {
+        super(codigo, nombre, pureza, precioBase, stock, caducidad, yaRegistrado);
         Validaciones.codigo(codigo, "BST-");
         setTipo(tipo);
         setBestiaOrigen(bestiaOrigen);

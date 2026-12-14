@@ -12,10 +12,11 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.time.LocalDate;
+import java.util.List;
+import java.util.Locale;
 
 public class ProductoController {
 
-    // Las tres pestañas y sus formularios comparten los mismos datos.
     private final FarmaciaRepository farmaciaRepository = new FarmaciaRepository();
     private final ObservableList<Producto> productos = FXCollections.observableArrayList();
     private final ObservableList<Cultivador> cultivadores = FXCollections.observableArrayList();
@@ -84,7 +85,20 @@ public class ProductoController {
         configurarProductos();
         configurarCultivadores();
         configurarEncargos();
-        actualizarTablas();
+        try {
+            farmaciaRepository.cargar();
+            actualizarTablas();
+        } catch (IllegalStateException e) {
+            helper.mostrarError(e.getMessage());
+        }
+    }
+
+    private void consultar(Runnable consulta) {
+        try {
+            consulta.run();
+        } catch (IllegalStateException e) {
+            helper.mostrarError(e.getMessage());
+        }
     }
 
     private void configurarProductos() {
@@ -97,7 +111,7 @@ public class ProductoController {
         colPrecioProducto.setCellValueFactory(p -> new SimpleObjectProperty<>(
                 helper.monto(p.getValue().calcularPrecioFinal())));
         tblProductos.setItems(productos);
-        txtBuscarProducto.textProperty().addListener((obs, anterior, nuevo) -> buscarProductos());
+        txtBuscarProducto.textProperty().addListener((obs, anterior, nuevo) -> consultar(this::buscarProductos));
     }
 
     private void configurarCultivadores() {
@@ -106,7 +120,7 @@ public class ProductoController {
         colSectaCultivador.setCellValueFactory(new PropertyValueFactory<>("secta"));
         colJadeCultivador.setCellValueFactory(new PropertyValueFactory<>("jadeTransmision"));
         tblCultivadores.setItems(cultivadores);
-        txtBuscarCultivador.textProperty().addListener((obs, anterior, nuevo) -> buscarCultivadores());
+        txtBuscarCultivador.textProperty().addListener((obs, anterior, nuevo) -> consultar(this::buscarCultivadores));
     }
 
     private void configurarEncargos() {
@@ -119,7 +133,7 @@ public class ProductoController {
         colTotalEncargo.setCellValueFactory(e -> new SimpleObjectProperty<>(
                 helper.monto(e.getValue().calcularTotal())));
         tblEncargos.setItems(encargos);
-        txtBuscarEncargo.textProperty().addListener((obs, anterior, nuevo) -> buscarEncargos());
+        txtBuscarEncargo.textProperty().addListener((obs, anterior, nuevo) -> consultar(this::buscarEncargos));
     }
 
     private String tipoProducto(Producto producto) {
@@ -139,27 +153,25 @@ public class ProductoController {
     }
 
     private void buscarProductos() {
-        String texto = txtBuscarProducto.getText().trim().toLowerCase();
-        productos.clear();
-        for (Producto producto : farmaciaRepository.getProductos()) {
-            if (producto.getCodigo().toLowerCase().contains(texto)
-                    || producto.getNombre().toLowerCase().contains(texto)) {
-                productos.add(producto);
-            }
+        String texto = txtBuscarProducto.getText().trim().toLowerCase(Locale.ROOT);
+        List<Producto> encontrados = farmaciaRepository.listarProductos();
+        if (!texto.isEmpty()) {
+            encontrados.removeIf(producto -> !producto.getCodigo().toLowerCase(Locale.ROOT).contains(texto)
+                    && !producto.getNombre().toLowerCase(Locale.ROOT).contains(texto));
         }
+        productos.setAll(encontrados);
         tblProductos.sort();
         lblCantidadProductos.setText("Productos encontrados  " + productos.size() + "   ·   Precios en CLP");
     }
 
     private void buscarCultivadores() {
-        String texto = txtBuscarCultivador.getText().trim().toLowerCase();
-        cultivadores.clear();
-        for (Cultivador cultivador : farmaciaRepository.getCultivadores()) {
-            if (cultivador.getNombreCompleto().toLowerCase().contains(texto)
-                    || cultivador.getJadeTransmision().contains(texto)) {
-                cultivadores.add(cultivador);
-            }
+        String texto = txtBuscarCultivador.getText().trim().toLowerCase(Locale.ROOT);
+        List<Cultivador> encontrados = farmaciaRepository.listarCultivadores();
+        if (!texto.isEmpty()) {
+            encontrados.removeIf(cultivador -> !cultivador.getNombreCompleto().toLowerCase(Locale.ROOT).contains(texto)
+                    && !cultivador.getJadeTransmision().contains(texto));
         }
+        cultivadores.setAll(encontrados);
         tblCultivadores.sort();
         lblCantidadCultivadores.setText("Cultivadores encontrados  " + cultivadores.size());
     }
@@ -171,7 +183,6 @@ public class ProductoController {
         lblCantidadEncargos.setText("Encargos encontrados  " + encargos.size() + "   ·   Totales en CLP");
     }
 
-    // Productos
     @FXML
     public void nuevoProducto() {
         abrirProducto(null, "Nuevo producto");
@@ -217,7 +228,6 @@ public class ProductoController {
         }
     }
 
-    // Cultivadores
     @FXML
     public void nuevoCultivador() {
         abrirCultivador(null);
@@ -259,14 +269,15 @@ public class ProductoController {
         }
     }
 
-    // Encargos
     @FXML
     public void nuevoEncargo() {
-        if (farmaciaRepository.getProductos().isEmpty()) {
-            helper.mostrarError("Registre primero un producto en la pestaña Productos.");
-            return;
-        }
-        abrirEncargo(null, "Nuevo encargo");
+        consultar(() -> {
+            if (farmaciaRepository.listarProductos().isEmpty()) {
+                helper.mostrarError("Registre primero un producto en la pestaña Productos.");
+                return;
+            }
+            abrirEncargo(null, "Nuevo encargo");
+        });
     }
 
     private Encargo seleccionarPendiente() {
@@ -313,7 +324,12 @@ public class ProductoController {
             try {
                 farmaciaRepository.avanzarEstado(seleccionado.getCodigo());
                 buscarEncargos();
-                tblEncargos.getSelectionModel().select(seleccionado);
+                for (Encargo encargo : encargos) {
+                    if (encargo.getCodigo().equals(seleccionado.getCodigo())) {
+                        tblEncargos.getSelectionModel().select(encargo);
+                        break;
+                    }
+                }
             } catch (Exception e) {
                 helper.mostrarError(e.getMessage());
             }

@@ -13,12 +13,21 @@ public abstract class Producto {
 
     public Producto(String codigo, String nombre, double pureza,
                     double precioBase, int stock, LocalDate fechaCaducidad) {
+        this(codigo, nombre, pureza, precioBase, stock, fechaCaducidad, false);
+    }
+
+    protected Producto(String codigo, String nombre, double pureza, double precioBase,
+                       int stock, LocalDate fechaCaducidad, boolean yaRegistrado) {
         this.codigo = Validaciones.texto(codigo, "el código");
         setNombre(nombre);
         setPureza(pureza);
         setPrecioBase(precioBase);
         setStock(stock);
-        setFechaCaducidad(fechaCaducidad);
+        if (yaRegistrado) {
+            this.fechaCaducidad = java.util.Objects.requireNonNull(fechaCaducidad);
+        } else {
+            setFechaCaducidad(fechaCaducidad);
+        }
     }
 
     public String getCodigo() {
@@ -38,6 +47,9 @@ public abstract class Producto {
     }
 
     public void setPureza(double pureza) {
+        if (pureza != Math.round(pureza * 100) / 100.0) {
+            throw new IllegalArgumentException("La pureza admite hasta dos decimales.");
+        }
         if (pureza >= 1 && pureza <= 100) {
             this.pureza = pureza;
         } else {
@@ -50,6 +62,9 @@ public abstract class Producto {
     }
 
     public void setPrecioBase(double precioBase) {
+        if (precioBase != Math.round(precioBase * 100) / 100.0) {
+            throw new IllegalArgumentException("El precio base admite hasta dos decimales.");
+        }
         if (precioBase > 0 && precioBase <= 500000) {
             this.precioBase = precioBase;
         } else {
@@ -61,7 +76,6 @@ public abstract class Producto {
         return stock;
     }
 
-    // El repositorio comprueba las reservas antes de actualizar el stock disponible.
     public void actualizarDatos(Producto datos) {
         setFechaCaducidad(datos.getFechaCaducidad());
         setNombre(datos.getNombre());

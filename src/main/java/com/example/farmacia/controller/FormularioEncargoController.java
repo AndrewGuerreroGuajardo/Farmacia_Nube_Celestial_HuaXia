@@ -12,6 +12,7 @@ public class FormularioEncargoController {
 
     private FarmaciaRepository farmaciaRepository;
     private Encargo encargoSeleccionado;
+    private double precioMostrado;
     private final HelperController helper = new HelperController();
 
     @FXML
@@ -47,17 +48,31 @@ public class FormularioEncargoController {
     public void cargarFormulario(FarmaciaRepository farmacia, Encargo seleccionado) {
         farmaciaRepository = farmacia;
         encargoSeleccionado = seleccionado;
-        cmbCultivador.getItems().setAll(farmacia.getCultivadores());
-        cmbProducto.getItems().setAll(farmacia.getProductos());
+        cmbCultivador.getItems().setAll(farmacia.listarCultivadores());
+        cmbProducto.getItems().setAll(farmacia.listarProductos());
 
         if (seleccionado != null) {
             lblTitulo.setText("Editar encargo");
             txtCodigo.setText(seleccionado.getCodigo());
             txtCodigo.setEditable(false);
             txtEstado.setText(seleccionado.getEstado());
-            cmbCultivador.setValue(seleccionado.getCultivador());
-            cmbProducto.setValue(seleccionado.getProducto());
+            seleccionarCultivador(seleccionado.getCultivador().getJadeTransmision());
+            for (Producto producto : cmbProducto.getItems()) {
+                if (producto.getCodigo().equals(seleccionado.getProducto().getCodigo())) {
+                    cmbProducto.setValue(producto);
+                    break;
+                }
+            }
             txtCantidad.setText(String.valueOf(seleccionado.getCantidad()));
+        }
+    }
+
+    private void seleccionarCultivador(String jade) {
+        for (Cultivador cultivador : cmbCultivador.getItems()) {
+            if (cultivador.getJadeTransmision().equals(jade)) {
+                cmbCultivador.setValue(cultivador);
+                return;
+            }
         }
     }
 
@@ -66,8 +81,8 @@ public class FormularioEncargoController {
         try {
             Cultivador nuevo = helper.abrirCultivador(cmbCultivador, farmaciaRepository, null);
             if (nuevo != null) {
-                cmbCultivador.getItems().add(nuevo);
-                cmbCultivador.setValue(nuevo);
+                cmbCultivador.getItems().setAll(farmaciaRepository.listarCultivadores());
+                seleccionarCultivador(nuevo.getJadeTransmision());
             }
         } catch (Exception e) {
             helper.mostrarError(e.getMessage());
@@ -86,12 +101,9 @@ public class FormularioEncargoController {
         }
 
         int stock = farmaciaRepository.stockDisponible(producto, encargoSeleccionado);
-        double precio = producto.calcularPrecioFinal();
-        if (encargoSeleccionado != null && encargoSeleccionado.getProducto() == producto) {
-            precio = encargoSeleccionado.getPrecioUnitario();
-        }
+        precioMostrado = Encargo.precioPara(producto, encargoSeleccionado);
         lblStock.setText("Stock disponible    " + stock);
-        lblPrecioUnitario.setText(helper.pesos(precio));
+        lblPrecioUnitario.setText(helper.pesos(precioMostrado));
 
         if (cultivador != null && producto instanceof UsoInterno) {
             UsoInterno interno = (UsoInterno) producto;
@@ -103,10 +115,9 @@ public class FormularioEncargoController {
         try {
             int cantidad = Integer.parseInt(txtCantidad.getText().trim());
             if (cantidad > 0 && cantidad <= stock) {
-                lblTotal.setText(helper.pesos(precio * cantidad));
+                lblTotal.setText(helper.pesos(precioMostrado * cantidad));
             }
         } catch (NumberFormatException e) {
-            // Al escribir podemos dejar la cantidad vacía. Se valida al guardar.
             lblTotal.setText("—");
         }
     }
@@ -127,15 +138,39 @@ public class FormularioEncargoController {
             String codigo = txtCodigo.getText();
             String jade = cultivador.getJadeTransmision();
             int cantidad = helper.leerEntero(txtCantidad.getText(), "la cantidad");
+            Double precio = confirmarPrecio(producto, codigo, cantidad);
+            if (precio == null) {
+                return;
+            }
             if (encargoSeleccionado == null) {
-                farmaciaRepository.registrarEncargo(codigo, producto.getCodigo(), jade, cantidad);
+                farmaciaRepository.registrarEncargo(codigo, producto.getCodigo(), jade, cantidad, precio);
             } else {
-                farmaciaRepository.editarEncargo(codigo, producto.getCodigo(), jade, cantidad);
+                farmaciaRepository.editarEncargo(codigo, producto.getCodigo(), jade, cantidad, precio);
             }
             cerrar();
         } catch (Exception e) {
             helper.mostrarError(e.getMessage());
         }
+    }
+
+    private Double confirmarPrecio(Producto producto, String codigo, int cantidad) {
+        Producto vigente = farmaciaRepository.buscarProducto(producto.getCodigo());
+        if (vigente == null) {
+            helper.mostrarError("El producto ya no está disponible.");
+            return null;
+        }
+        Encargo actual = encargoSeleccionado == null ? null : farmaciaRepository.buscarEncargo(codigo);
+        double precio = Encargo.precioPara(vigente, actual);
+        if (precio == precioMostrado) {
+            return precio;
+        }
+        String mensaje = "El precio unitario cambió de " + helper.pesos(precioMostrado)
+                + " a " + helper.pesos(precio) + ". El nuevo total es "
+                + helper.pesos(precio * cantidad) + ". ¿Guardar por este total?";
+        if (helper.confirmar(mensaje)) {
+            return precio;
+        }
+        return null;
     }
 
     @FXML

@@ -12,7 +12,7 @@ public class HelloApplication extends Application {
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("/com/example/farmacia/views/Productos.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 1000, 620);
-        stage.setTitle("Farmacia Nube Celestial Huaxia · Práctica en memoria");
+        stage.setTitle("Farmacia Nube Celestial Huaxia");
         stage.setMinWidth(840);
         stage.setMinHeight(500);
         stage.setScene(scene);

@@ -17,6 +17,11 @@ public class Encargo {
     private boolean reservado;
 
     public Encargo(String codigo, Producto producto, Cultivador cultivador, int cantidad) {
+        this(codigo, producto, cultivador, cantidad, ENCARGADO);
+        this.precioUnitario = precioPara(producto, null);
+    }
+
+    private Encargo(String codigo, Producto producto, Cultivador cultivador, int cantidad, String estado) {
         this.codigo = Validaciones.codigo(codigo, "ENC-");
         if (producto == null || cultivador == null) {
             throw new IllegalArgumentException("Seleccione un producto y un cultivador.");
@@ -28,13 +33,19 @@ public class Encargo {
         this.cultivador = cultivador;
         this.cantidad = cantidad;
 
-        this.precioUnitario = producto.calcularPrecioFinal();
-        this.estado = ENCARGADO;
-        this.reservado = false;
+        this.estado = estado;
     }
 
     public String getCodigo() {
         return codigo;
+    }
+
+    public static Encargo recuperar(String codigo, Producto producto, Cultivador cultivador,
+                                    int cantidad, double precioUnitario, String estado) {
+        Encargo encargo = new Encargo(codigo, producto, cultivador, cantidad, estado);
+        encargo.precioUnitario = precioUnitario;
+        encargo.reservado = true;
+        return encargo;
     }
 
     public Producto getProducto() {
@@ -61,8 +72,15 @@ public class Encargo {
         return CANCELADO.equals(estado);
     }
 
+    public static double precioPara(Producto producto, Encargo anterior) {
+        if (anterior != null && anterior.getProducto().getCodigo().equals(producto.getCodigo())) {
+            return anterior.getPrecioUnitario();
+        }
+        return Math.round(producto.calcularPrecioFinal() * 10000) / 10000.0;
+    }
+
     public double calcularTotal() {
-        return precioUnitario * cantidad;
+        return Math.round(precioUnitario * cantidad * 10000) / 10000.0;
     }
 
     public boolean estaPendiente() {
@@ -77,14 +95,12 @@ public class Encargo {
         reservado = true;
     }
 
-    // Los datos nuevos ya pasaron las validaciones del repositorio.
     public void actualizarReserva(Encargo datos) {
         if (!estaPendiente() || !codigo.equals(datos.getCodigo())) {
             throw new IllegalStateException("Seleccione el mismo encargo pendiente para editar.");
         }
 
-        if (producto == datos.getProducto()) {
-            // Conservamos el precio pactado aunque haya cambiado el catálogo.
+        if (producto.getCodigo().equals(datos.getProducto().getCodigo())) {
             int diferencia = datos.getCantidad() - cantidad;
             if (diferencia > 0) {
                 producto.reservarStock(diferencia);
@@ -92,7 +108,6 @@ public class Encargo {
                 producto.devolverStock(-diferencia);
             }
         } else {
-            // Si el nuevo producto no alcanza, la reserva anterior sigue intacta.
             datos.getProducto().reservarStock(datos.getCantidad());
             producto.devolverStock(cantidad);
             producto = datos.getProducto();

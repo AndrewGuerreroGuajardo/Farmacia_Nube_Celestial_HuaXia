@@ -8,7 +8,12 @@ public class HierbaEspiritual extends Producto implements UsoInterno {
 
     public HierbaEspiritual(String codigo, String nombre, double pureza, double precioBase,
                             int stock, LocalDate caducidad, String elemento, int edad) {
-        super(codigo, nombre, pureza, precioBase, stock, caducidad);
+        this(codigo, nombre, pureza, precioBase, stock, caducidad, elemento, edad, false);
+    }
+
+    public HierbaEspiritual(String codigo, String nombre, double pureza, double precioBase,
+                            int stock, LocalDate caducidad, String elemento, int edad, boolean yaRegistrado) {
+        super(codigo, nombre, pureza, precioBase, stock, caducidad, yaRegistrado);
         Validaciones.codigo(codigo, "HRB-");
         setElemento(elemento);
         setEdad(edad);
@@ -53,7 +58,6 @@ public class HierbaEspiritual extends Producto implements UsoInterno {
 
     @Override
     public double calcularPrecioFinal() {
-        // Con 100.0 se conservan los decimales. Una hierba de 150 años multiplica por 1,5.
         return getPrecioBase() * (edad / 100.0);
     }
 

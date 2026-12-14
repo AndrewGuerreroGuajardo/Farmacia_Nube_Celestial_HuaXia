@@ -8,5 +8,12 @@ public interface ProductoDao {
     Producto buscar(String codigo);
     void insertar(Producto producto);
     void eliminar(String codigo);
-    void editar(Producto producto);
+    default void editar(Producto producto) {
+        Producto actual = buscar(producto.getCodigo());
+        if (actual == null) {
+            throw new IllegalArgumentException("Seleccione un producto registrado.");
+        }
+        editar(producto, actual.getStock());
+    }
+    void editar(Producto producto, int stockOriginal);
 }

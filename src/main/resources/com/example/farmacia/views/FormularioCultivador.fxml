@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import javafx.collections.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
@@ -17,16 +15,7 @@
       <TextField fx:id="txtNombre" accessibleText="Nombre completo" layoutX="24.0" layoutY="107.0" prefHeight="32.0" prefWidth="502.0" promptText="Ej. Xiao Yan" />
 
       <Label layoutX="24.0" layoutY="164.0" text="Reino de cultivo" />
-      <ComboBox fx:id="cmbReino" accessibleText="Reino de cultivo" layoutX="24.0" layoutY="187.0" prefHeight="32.0" prefWidth="245.0" promptText="Seleccione el reino">
-         <items>
-            <FXCollections fx:factory="observableArrayList">
-               <String fx:value="Refinamiento de Qi" />
-               <String fx:value="Establecimiento de Fundación" />
-               <String fx:value="Núcleo Dorado" />
-               <String fx:value="Alma Naciente" />
-            </FXCollections>
-         </items>
-      </ComboBox>
+      <ComboBox fx:id="cmbReino" accessibleText="Reino de cultivo" layoutX="24.0" layoutY="187.0" prefHeight="32.0" prefWidth="245.0" promptText="Seleccione el reino" />
 
       <Label layoutX="285.0" layoutY="164.0" text="Secta" />
       <TextField fx:id="txtSecta" accessibleText="Secta" layoutX="285.0" layoutY="187.0" prefHeight="32.0" prefWidth="241.0" promptText="Ej. Llama Celestial" />

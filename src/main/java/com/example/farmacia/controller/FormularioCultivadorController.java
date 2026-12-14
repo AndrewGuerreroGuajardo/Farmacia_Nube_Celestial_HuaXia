@@ -25,6 +25,11 @@ public class FormularioCultivadorController {
     @FXML
     private Button btnCerrar;
 
+    @FXML
+    public void initialize() {
+        cmbReino.getItems().setAll(Cultivador.QI, Cultivador.FUNDACION, Cultivador.NUCLEO, Cultivador.ALMA);
+    }
+
     public void cargarFormulario(FarmaciaRepository farmacia, Cultivador seleccionado) {
         farmaciaRepository = farmacia;
         cultivadorSeleccionado = seleccionado;
@@ -46,11 +51,10 @@ public class FormularioCultivadorController {
                     txtSecta.getText(), txtJade.getText());
             if (cultivadorSeleccionado == null) {
                 farmaciaRepository.registrarCultivador(datos);
-                cultivadorGuardado = datos;
             } else {
                 farmaciaRepository.editarCultivador(datos);
-                cultivadorGuardado = cultivadorSeleccionado;
             }
+            cultivadorGuardado = datos;
             cerrar();
         } catch (Exception e) {
             helper.mostrarError(e.getMessage());
